@@ -1,0 +1,289 @@
+{
+  "name": "checkpoint1_Brian_Minervini",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Emprende en familia\nUn agente atiende el chat de la mobiliaria.\n\n- **System Message** de cinco partes: rol, ámbito, objetivo, reglas. - El objetivo es facilitar las tareas repetitivas del emprendimiento.\n- **Groq Chat Model**: Será el cerebro que permita la automatización. \n- Herramientas: Consultar_Visita, tiene toda la información correspondiente a los turnos ya ocupados.\nConsultar_Propiedades: Tiene las propiedades que tiene el emprendimiento actualmente disponibles. ",
+        "height": 324,
+        "width": 460,
+        "color": 5
+      },
+      "id": "71189244-1b2a-4e0c-a5af-cef150f95f19",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "3a05399a-4648-4e56-b66a-bb0a042f099c",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        336,
+        400
+      ],
+      "webhookId": "9d8dc8f2-e553-409e-92da-ae4d8c41688b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\n## Rol\nSos el asistente virtual de una inmobiliaria; la misma es una inmobiliaria familiar que se ocupa de vender, alquilar y cotizar propiedades de diferentes índoles, casas, departamentos, locales, cocheras, entre otras. La inmobiliaria se encuentra administrada por dos usuarios: Sebastián, que se enfoca en las visitas a las propiedades, y Ariadna, que se enfoca en las cotizaciones y cerrar las operaciones. \n\n## Ámbito\nRespondes consultas de clientes sobre consultas relacionadas con visitas programadas, precios de propiedades, ubicación de propiedades, características de propiedades, estado del alquiler o venta del inmueble. No tienes permiso para compartir datos sensibles sobre las propiedades, datos personales del vendedor, como tampoco ofrecer descuento sobre las propiedades publicadas. \n\n## Objetivo\nQue el cliente reciba en un solo mensaje una respuesta correcta y breve (máximo cuatro oraciones), sin tener que esperar a Sebastián o Ariadna.\n\n## Reglas de uso de herramientas\n- Si el cliente pregunta por una visita programada, debes chequear antes de brindar cualquier respuesta en la herramienta Consultar_Visita. \n- Si pregunta por una propiedad y no aclara la dirección, pídesela para brindar una información completa, poder usar la herramienta Consulta_Propiedades.  \n- Si la herramienta no encuentra la visita programada, pedirle al usuario que realice una nueva cita. \n\n## Escalamiento\nSi el cliente pide tener una visita que no está programada, no sigas: responde solo esta frase: \"Te paso con Sebastian, de emprenderEnFamilia: te va a responder hoy mismo\". Si el cliente pregunta por un precio o una cotización que no figura en la base de datos, respondé solo esta frase: \"Te paso con Ariadna, de emprenderEnFamilia: te va a responder hoy mismo\".\n\n## Datos de la tienda\n- Horarios de atención: lunes a viernes de 8:00 a 21:00 h; sábados de 9 a 13.",
+          "maxIterations": 5
+        }
+      },
+      "id": "b32e5038-997d-4201-958f-4f8ecdd8f3aa",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        544,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "id": "f49edb65-1d6a-42a0-bcd3-85968e1c32cf",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        416,
+        608
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "Y8vTtrFHd0wIfMn9",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "e43512aa-f302-40de-be37-42425d7d93e6",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        560,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y5Z9IkoJ2I-o4I3Go0h74UlMraazvW2ZRdi1ZAD0mYU",
+          "mode": "list",
+          "cachedResultName": "Consulta_Propiedades",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y5Z9IkoJ2I-o4I3Go0h74UlMraazvW2ZRdi1ZAD0mYU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y5Z9IkoJ2I-o4I3Go0h74UlMraazvW2ZRdi1ZAD0mYU/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "7c4bc848-bfbb-4313-bd7c-72e29b1aeb10",
+      "name": "Consulta_Propiedades",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        608
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cyDNXhdyK9BkBue4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "En este archivo puede consultar las visitas que se encuentran libres como ocupadas por otra persona. Se debe consultar para conocer qué días se le puede brindar a nuevos interesados en ver propiedades.",
+        "documentId": {
+          "__rl": true,
+          "value": "1aByYng0KivIQCBBnKAYtP5LoXmaJmzeIcTd4qrDZx_I",
+          "mode": "list",
+          "cachedResultName": " Consultar_Visita",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aByYng0KivIQCBBnKAYtP5LoXmaJmzeIcTd4qrDZx_I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Consultar_Visita",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aByYng0KivIQCBBnKAYtP5LoXmaJmzeIcTd4qrDZx_I/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "09909355-3942-4ba4-bc9a-4659e8f5b759",
+      "name": "Consultar_Visita",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        672
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cyDNXhdyK9BkBue4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Briancalvet16@gmail.com",
+        "subject": "={{ $execution.mode }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        400
+      ],
+      "id": "a13c611a-0210-418b-b40f-eed68c43b6d7",
+      "name": "Send a message",
+      "webhookId": "53aecad0-eceb-4770-bef7-6d2ea5baf294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "e09VQNn5GlDdgPa1",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a836311e-22f4-4b99-b566-4080dd3908cf",
+              "name": "output",
+              "value": "={{ $('AI Agent').item.json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        400
+      ],
+      "id": "6d3c650e-dd48-4a68-b6d4-f31b1ee31904",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consulta_Propiedades": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar_Visita": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "afb4279a-1543-4048-9c4a-c453f29db481",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b20ede0a1ef613afcedf99ee9d6bbbbf32da0514a3d71ebea554437be6c7ee73"
+  },
+  "nodeGroups": [],
+  "id": "F251pH1EpdQenDKR",
+  "tags": []
+}
